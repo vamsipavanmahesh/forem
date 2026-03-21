@@ -3494,6 +3494,23 @@ RSpec.describe Article do
     end
   end
 
+  describe "#body_preview" do
+    it "returns nil for non-status articles" do
+      article = build(:article, type_of: "full_post", processed_html: "<p>some content</p>")
+      expect(article.body_preview).to be_nil
+    end
+
+    it "returns nil for status articles with blank processed_html" do
+      article = build(:article, type_of: "status", processed_html: "")
+      expect(article.body_preview).to be_nil
+    end
+
+    it "returns processed_html_final for status articles with non-blank processed_html" do
+      article = build(:article, type_of: "status", processed_html: "<p>some content</p>")
+      expect(article.body_preview).to eq(article.processed_html_final)
+    end
+  end
+
   describe "#normalize_title" do
     let(:article) { Article.new }
 
